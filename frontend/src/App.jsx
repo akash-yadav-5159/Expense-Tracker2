@@ -10,7 +10,7 @@ function App() {
   const [editId, setEditId] = useState(null); 
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/expenses')
+    fetch('https://expense-tracker2-2qbn.onrender.com/api/expenses')
       .then((response) => response.json())
       .then((data) => setExpenses(data))
       .catch((error) => console.log('Error fetching data:', error));
@@ -31,7 +31,7 @@ function App() {
     try {
       if (editId) {
         // UPDATE Existing Expense
-        const response = await fetch(`http://localhost:5000/api/expenses/${editId}`, {
+        const response = await fetch(`https://expense-tracker2-2qbn.onrender.com/api/expenses/${editId}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(expenseData),
@@ -43,7 +43,7 @@ function App() {
         setEditId(null); // Close edit mode
       } else {
         // ADD New Expense
-        const response = await fetch('http://localhost:5000/api/expenses', {
+        const response = await fetch('https://expense-tracker2-2qbn.onrender.com/api/expenses', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(expenseData),
@@ -63,7 +63,7 @@ function App() {
 
   const handleDeleteExpense = async (id) => {
     try {
-      await fetch(`http://localhost:5000/api/expenses/${id}`, {
+      await fetch(`https://expense-tracker2-2qbn.onrender.com/api/expenses/${id}`, {
         method: 'DELETE',
       });
       setExpenses(expenses.filter((expense) => expense._id !== id));
